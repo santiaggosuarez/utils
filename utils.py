@@ -8,9 +8,7 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.webdriver import WebDriver
 
-
 logger = logging.getLogger(__name__)
-
 
 def setup_logging(log_path: str, execution_id: str) -> None:
     """Configura archivo y consola. Llamar al iniciar, antes de crear hilos.

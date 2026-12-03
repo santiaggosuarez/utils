@@ -1,19 +1,24 @@
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
 import time
+from selenium import webdriver
 
-CHROMEDRIVER_PATH = ""
+URL = "https://www.google.com"
+ESPERA_INICIAL = 180
+INTERVALO_RECARGA = 2
 
-options = webdriver.ChromeOptions()
-options.add_argument("--start-maximized")
+def main():
+    options = webdriver.ChromeOptions()
+    options.add_argument("--start-maximized")
 
-driver = webdriver.Chrome(service=Service(CHROMEDRIVER_PATH))
-driver.get("https://www.google.com")
-time.sleep(180)
-           
-try:
-    while True:
-        driver.refresh()
-        time.sleep(2)
-except KeyboardInterrupt:
-    driver.quit()
+    with webdriver.Chrome(options=options) as driver:
+        driver.get(URL)
+        time.sleep(ESPERA_INICIAL)
+
+        while True:
+            driver.refresh()
+            time.sleep(INTERVALO_RECARGA)
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nRecarga detenida.")
